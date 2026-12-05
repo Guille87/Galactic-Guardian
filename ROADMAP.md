@@ -1,161 +1,95 @@
 # Roadmap
 
-Documento vivo: qué está hecho, qué se está haciendo y qué vendrá después. No es un
-compromiso de fechas; el orden se reajusta por impacto. El detalle de cada versión
-está en [`CHANGELOG.md`](CHANGELOG.md).
+Ideas y funcionalidades grandes a medio/largo plazo. **Sin fechas y sin seguridad de que
+se hagan**: el orden se reajusta por impacto. Lo que ya es una tarea concreta vive en
+[`TODO.md`](TODO.md); lo ya publicado, versión a versión, en [`CHANGELOG.md`](CHANGELOG.md);
+y el detalle de lo que antes figuraba aquí como «Hecho», en
+[`docs/HISTORIAL.md`](docs/HISTORIAL.md).
 
-## Hecho
+## Lo que ya existe (resumen)
 
-- **Auditoría integral** (Fases 1–4) — estabilidad, rendimiento, arquitectura y
-  jugabilidad. Detalle en [`AUDITORIA.md`](AUDITORIA.md).
-- **Repositorio** — licencia MIT, `requirements` saneados, `pyproject.toml`,
-  `.gitattributes`, `.gitignore` acotado, `CONTRIBUTING.md`.
-- **Tests** — suite `pytest` headless (~93 % de cobertura).
-- **Integración continua** — GitHub Actions (Python 3.11–3.13) + badge de cobertura;
-  `main` protegido.
-- **Fase 5 — bugs conocidos** — arreglados todos. Ver `CHANGELOG.md` → `[0.1.1]`.
-- **Item 14 de la auditoría** — adelgazar el objeto-Dios `Juego`: managers
-  mecánicos con dependencias explícitas; Vista/Controlador mantiene `Juego` a
-  propósito. Ver `[0.1.2]`.
-- **Empaquetado** — `GalacticGuardian.spec`, `.zip` portable e instalador Windows
-  (Inno Setup) adjuntos automáticamente a cada Release. Ver `[0.1.3]`.
-- **Actualización desde el juego** — aviso de nueva versión en el menú y botón
-  *Actualizar* que descarga el instalador y se aplica solo en la versión
-  instalada. Ver `[0.1.4]`.
-- **Campaña con final** — `settings.NIVEL_MAX` niveles fijos; música de victoria,
-  pantalla de "nivel completado" con selector de nivel (rejugar los ya
-  superados en la partida actual), y pantalla de victoria final tras el último
-  jefe. Ver `[0.2.0]`.
-- **Menú de opciones — reasignar teclas** — tecla principal de mover/disparar/
-  pausa reasignable (WASD + Espacio + P por defecto); flechas y Esc fijas,
-  aviso si dos acciones chocan, botón de restaurar por defecto. Persistido en
-  `config.ini`. Ver `[0.3.0]`.
-- **Verificación del instalador** — la actualización desde el juego comprueba el
-  SHA-256 del instalador (campo `digest` de la API de Releases de GitHub, sin
-  tocar `build.yml`) antes de ejecutarlo. Ver `[0.4.0]`.
-- **Localización (i18n)** — inglés y español, catálogo por idioma en
-  `data/assets/idiomas/`, selector en Opciones con cambio al instante y
-  arranque en el idioma del sistema. Añadir otro idioma es un JSON más. Ver
-  `[0.4.0]`.
-- **Modo sin fin** — oleadas de 45 s sin techo, jefe cada 5, ranking propio y
-  pestañas Campaña / Sin fin en Puntuaciones. La curva es de primera pasada y
-  quiere partidas de prueba para afinarla (`src/core/sin_fin.py`). Ver
-  `[0.5.0]`.
-- **Combo de puntuación** — racha de bajas sin recibir daño que sube el
-  multiplicador de ×1 a ×5 (umbrales en `settings.py`); se rompe al primer golpe,
-  se conserva entre niveles y oleadas, y el HUD lo muestra con una barra. Ver
-  `[0.8.0]`.
-- **Screen shake** — la pantalla tiembla (solo el mundo, no el HUD) al recibir un
-  impacto, perder una vida y derrotar al jefe. Modelo de "trauma" con
-  constantes en `settings.py`. Ver `[0.6.0]`.
-- **Opción para desactivar el temblor** — pestaña **Pantalla** en Opciones con un
-  interruptor del screen shake (accesibilidad), guardado en `config.ini`. Ver
-  `[0.7.0]`.
-- **Oleadas y niveles como datos** — cada nivel se define en una tabla
-  (`src/core/niveles.py`); `WaveManager` solo la lee. Añadir contenido es
-  "editar una tabla". Ver `[0.4.0]`.
-- **Progresión entre partidas** — monedas ganadas jugando y un árbol de mejoras
-  permanentes en tres ramas (Ataque, Defensa, Utilidad), con pantalla propia en el
-  menú, guardado en `data/saves/progresion.json` y restablecer gratis. Ver
-  `[0.9.0]` (primera versión, 12 mejoras) y `[0.10.0]` (árbol ampliado).
-- **Hojas de sprites** — una animación puede ser una sola imagen con los
-  fotogramas en una rejilla (`config.HOJAS`, `load_spritesheet` / `get_frames`);
-  la explosión ya se carga así. Ver `[0.9.0]`.
-- **Guardado de partida** — punto de control del último nivel de la campaña alcanzado, con su
-  puntuación: *Continuar* / *Elegir nivel* (rejugar uno anterior) / *Nueva partida* al pulsar
-  Campaña; se apunta al terminar cada nivel y se conserva aunque pierdas o cierres el juego
-  (`src/core/guardado.py`). No guarda a mitad de nivel, y el sin fin no se guarda (solo asegura
-  las monedas). Ver `[0.11.0]`.
-- **Disparo automático** — opción en Opciones > Controles para que la nave dispare sola. Ver
-  `[0.11.0]`.
-- **Reequilibrio completo** — todo el poder de la nave sale del árbol de mejoras:
-  ítems de la partida fuera, salud y daño en números reales (bala 10, salud 50),
-  nave base nueva (velocidad 5, 4 disparos/s), árbol de **30 mejoras** (diez por
-  rama, con disparo doble y triple, regeneración y topes de 6 de velocidad, 8
-  disparos/s y 30 de daño) en una pantalla desplazable (también arrastrando con el
-  ratón), dificultad por **tablas de nivel** (`src/core/escalado.py`), enemigos y
-  balas retocados, economía pensada para unas **9 partidas** (1 moneda cada 25
-  puntos), curación sin ítems (por nivel u oleada y regeneración), **cifras
-  flotantes de daño** (apagables en Opciones), salud en cifras y la **herramienta de
-  balance** (`tools/balance.py`, con sus objetivos como tests). Los números salen del
-  modelo de esa herramienta y se afinan jugando. Ver `[0.10.0]`.
+- **Juego:** campaña de niveles fijos con jefe y final, modo sin fin (ranking propio), combo
+  de puntuación, cifras flotantes de daño y temblor de pantalla.
+- **Progresión:** monedas y árbol de 30 mejoras permanentes; guardado de la campaña
+  (continuar / elegir nivel / nueva partida) y disparo automático opcional.
+- **Opciones:** volumen, idioma (español e inglés), controles reasignables, interruptores de
+  temblor, cifras de daño y FPS.
+- **Menú:** pantalla de novedades tras actualizar e historial de versiones.
+- **Distribución:** `.zip` portable e instalador de Windows en cada Release, con aviso y
+  actualización desde el juego (verificada con SHA-256).
+- **Base técnica:** datos de niveles y de dificultad en tablas, hojas de sprites, herramienta
+  de balance (`tools/balance.py`), suite de tests headless y CI.
 
-## En curso / próximo (por orden)
+## Nota sobre assets
 
-**Ya no se añadirán assets nuevos** (arte ni sonido): el autor los reserva para
-un futuro juego en Unity. Aquí se sigue añadiendo lógica y sistemas, y como
-mucho algún icono suelto; lo que dependía de arte nuevo está en "Descartado".
+**Ya no se añadirán assets nuevos** (arte ni sonido): el autor los reserva para un futuro
+juego en Unity. Aquí se sigue añadiendo lógica y sistemas, y como mucho algún icono suelto;
+lo que dependía de arte nuevo está en «Ideas descartadas».
 
-### 1 · Patrones de disparo reutilizables
-- Abanico, dirigido, ráfaga… para enemigos y jefes, con los sprites que ya hay.
-  Es la vía para dar variedad sin arte nuevo, y prepara el punto siguiente.
+## Ideas
 
-### 2 · Jefe con fases
-- Por umbral de vida, cambiando de patrón (depende de los patrones de disparo).
-
-### 3 · Mini-jefe
-- Variante reforzada y más grande de un enemigo normal (más vida, quizá un
-  patrón extra) — reutiliza el sprite existente, sin ser una pieza nueva.
-
-### 4 · Habilidades nuevas (antes "ítems")
-- Al quitar los ítems de la partida, el **escudo temporal** y la **bomba de
-  pantalla** (daño en área + limpia balas) dejan de encajar como objetos que
-  caen; podrían volver como habilidades del árbol. Cada una necesitaría un icono
+### Combate y contenido
+- **Jefe con fases** — por umbral de vida, cambiando de patrón (depende de los patrones de
+  disparo, que están en `TODO.md`).
+- **Mini-jefe** — variante reforzada y más grande de un enemigo normal (más vida, quizá un
+  patrón extra); reutiliza el sprite existente, sin ser una pieza nueva.
+- **Habilidades nuevas (antes «ítems»)** — al quitar los ítems de la partida, el **escudo
+  temporal** y la **bomba de pantalla** (daño en área + limpia balas) dejan de encajar como
+  objetos que caen; podrían volver como habilidades del árbol. Cada una necesitaría un icono
   suelto. Pendiente de decidir ahora que el reequilibrio ha terminado.
+- **Partículas de impacto** (hoy solo hay explosión al morir, no al golpear) — dibujadas por
+  código, sin assets.
+- **Boss Rush**: encadenar solo jefes. No prioritario; depende de cuántos jefes acabe teniendo
+  la campaña.
 
-## Backlog — con intención clara de hacerse
-
-- **Partículas de impacto** (hoy solo hay explosión al morir, no al golpear) —
-  dibujadas por código, sin assets.
-- **Intro / transiciones entre niveles** con narrativa ligera — el autor revisa
-  y ajusta, la redacción la propone Claude.
-- **HUD reescalable y más limpio** — con cuidado: el juego es vertical (nave
-  abajo, enemigos desde arriba) y hay que comprobar cómo queda en cada cambio.
+### Interfaz y experiencia
+- **Intro / transiciones entre niveles** con narrativa ligera — el autor revisa y ajusta, la
+  redacción la propone Claude.
+- **HUD reescalable y más limpio** — con cuidado: el juego es vertical (nave abajo, enemigos
+  desde arriba) y hay que comprobar cómo queda en cada cambio.
 - **GIF del juego en el README**.
 - **Soporte de mando (Xbox)** — el autor tiene un mando para probarlo.
-- **Mini-jefes / Boss Rush**: encadenar solo jefes. No prioritario; depende de
-  cuántos jefes acabe teniendo la campaña.
 - **Logros** — no ahora, posible más adelante.
-- **Builds de Linux/macOS** en `build.yml` — hoy no se pueden probar; se
-  retoma si hace falta.
-- **Publicación en itch.io** — la hace el autor; candidato natural: cuando la
-  progresión y algo del contenido nuevo estén listos, para enseñar algo
-  más que el juego base.
-- **Ranking online** — necesita un sitio donde guardar las puntuaciones
-  (servidor/base de datos). El juego tiene que seguir siendo 100 % gratis de
-  mantener, así que solo si aparece una opción con capa gratuita seria y sin
-  complicar demasiado el proyecto. Sin prisa.
 
-## Descartado (por ahora)
+### Distribución y comunidad
+- **Builds de Linux/macOS** en `build.yml` — hoy no se pueden probar; se retoma si hace falta.
+- **Publicación en itch.io** — la hace el autor; candidato natural: cuando la progresión y algo
+  del contenido nuevo estén listos, para enseñar algo más que el juego base.
+- **Ranking online** — necesita un sitio donde guardar las puntuaciones (servidor/base de
+  datos). El juego tiene que seguir siendo 100 % gratis de mantener, así que solo si aparece
+  una opción con capa gratuita seria y sin complicar demasiado el proyecto. Sin prisa.
 
-- **Assets nuevos en general** (arte y sonido) — el autor prefiere reservarlos
-  para un futuro juego en Unity, que le resulta más cómodo para trabajar en un
-  videojuego. Este proyecto sigue con el arte que tiene. Las hojas de sprites ya
-  están listas por si algún día hicieran falta, pero no se espera usarlas. Lo que
-  dependía de arte nuevo queda aquí:
+## Ideas descartadas
+
+Registro de lo que se propuso y no se hizo; nunca se borra una entrada. Las fechas marcadas
+«por confirmar» son las de git (cuándo entró la idea en este documento), no necesariamente
+las de la decisión.
+
+- **Assets nuevos en general** (arte y sonido) (2026-09-20, por confirmar) — el autor prefiere
+  reservarlos para un futuro juego en Unity, que le resulta más cómodo para trabajar en un
+  videojuego. Este proyecto sigue con el arte que tiene. Las hojas de sprites ya están listas
+  por si algún día hicieran falta, pero no se espera usarlas. Lo que dependía de arte nuevo
+  queda aquí:
   - **Enemigos nuevos** — necesitaban un set de arte de un mismo autor.
-  - **Eventos ambientales** (lluvia de asteroides, campo de minas) — necesitan
-    sprites nuevos.
-  - **Varias naves jugables** con estadísticas distintas — necesitan arte por
-    nave. La variedad de estadísticas la cubrirán las mejoras permanentes de la
-    progresión, sobre la nave actual.
-- **Reto diario con semilla fija + ranking del día** — complejidad que no
-  compensa para lo que se busca con este juego.
-- **Accesibilidad dedicada** (reducir destellos, modo daltónico) — no se
-  considera necesaria para el alcance actual del juego.
-- **Object pooling de proyectiles** — medido y descartado: crear una bala cuesta
-  ~0,46 µs y reutilizarla ~0,44 µs, así que no ahorra nada. Lo que escala es
-  cada bala *viva* (mover + colisionar + dibujar, ~1–2 µs por frame), que el
-  pooling no reduce: con 300 balas a la vez el frame usa ~5 % del presupuesto
-  de 16,7 ms; con 1.000, ~12 %; con 2.000, ~23 % (headless, esta máquina). Más
-  cadencia o más tipos de bala no cambian eso. Volver a mirarlo solo si aparecen
-  miles de balas simultáneas o lentitud medida con un profiler; entonces las
-  palancas serían colisiones más baratas o dibujar menos, no el pooling.
-- **Hit-stop** (congelar la partida unos milisegundos al perder una vida o
-  derrotar al jefe) — implementado y descartado tras probarlo: no convenció al
-  autor, y el screen shake solo ya da el peso al golpe que se buscaba. Se probó
-  con 150 ms al perder una vida y 250 ms con el jefe.
-- **Menú de opciones — vídeo** (ventana 1×/2×/pantalla completa/automático,
-  `pygame.SCALED`) — implementado y descartado tras probarlo: la experiencia
-  con varios tamaños de ventana no convenció al autor. El juego se queda fijo
-  a 600×800.
+  - **Eventos ambientales** (lluvia de asteroides, campo de minas) — necesitan sprites nuevos.
+  - **Varias naves jugables** con estadísticas distintas — necesitan arte por nave. La
+    variedad de estadísticas la cubrirán las mejoras permanentes de la progresión, sobre la
+    nave actual.
+- **Reto diario con semilla fija + ranking del día** (2026-09-13, por confirmar) — complejidad
+  que no compensa para lo que se busca con este juego.
+- **Accesibilidad dedicada** (reducir destellos, modo daltónico) (2026-09-13, por confirmar) —
+  no se considera necesaria para el alcance actual del juego.
+- **Object pooling de proyectiles** (2026-09-20, por confirmar) — medido y descartado: crear una
+  bala cuesta ~0,46 µs y reutilizarla ~0,44 µs, así que no ahorra nada. Lo que escala es cada
+  bala *viva* (mover + colisionar + dibujar, ~1–2 µs por frame), que el pooling no reduce: con
+  300 balas a la vez el frame usa ~5 % del presupuesto de 16,7 ms; con 1.000, ~12 %; con 2.000,
+  ~23 % (headless, esta máquina). Más cadencia o más tipos de bala no cambian eso. Volver a
+  mirarlo solo si aparecen miles de balas simultáneas o lentitud medida con un profiler;
+  entonces las palancas serían colisiones más baratas o dibujar menos, no el pooling.
+- **Hit-stop** (congelar la partida unos milisegundos al perder una vida o derrotar al jefe)
+  (2026-09-20, por confirmar) — implementado y descartado tras probarlo: no convenció al autor,
+  y el screen shake solo ya da el peso al golpe que se buscaba. Se probó con 150 ms al perder
+  una vida y 250 ms con el jefe.
+- **Menú de opciones — vídeo** (ventana 1×/2×/pantalla completa/automático, `pygame.SCALED`)
+  (2026-09-13, por confirmar) — implementado y descartado tras probarlo: la experiencia con
+  varios tamaños de ventana no convenció al autor. El juego se queda fijo a 600×800.

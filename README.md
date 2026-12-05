@@ -9,6 +9,8 @@ Juego de naves 2D (shoot 'em up) hecho con **pygame-ce**. Sobrevive el mayor tie
 posible, destruye oleadas de enemigos, mejora tu nave entre partidas y derrota al
 jefe de cada nivel.
 
+**Versión actual: v0.13.0** · [Descargar](https://github.com/Guille87/Galactic-Guardian/releases/latest) · [Historial de cambios](CHANGELOG.md)
+
 ## Características
 
 - **Oleadas por fases:** la dificultad y los tipos de enemigo cambian según avanza el nivel, hasta que aparece el jefe.
@@ -18,6 +20,9 @@ jefe de cada nivel.
 - **Combo de puntuación:** cada baja seguida sin que te den sube el multiplicador hasta ×5; el primer golpe lo rompe.
 - **Guardado de partida:** la campaña apunta el último nivel al que has llegado y puedes continuar desde ahí, o elegir cualquiera de los anteriores, aunque pierdas o cierres el juego. El modo sin fin no se guarda.
 - **Tabla de puntuaciones** local, con entrada de nombre al conseguir un top 10.
+- **Opciones:** volumen, idioma (español e inglés), controles reasignables, disparo automático y interruptores de temblor de pantalla, cifras de daño y FPS.
+- **Novedades e historial:** tras actualizar, el menú te cuenta lo nuevo una vez; pulsando el número de versión del menú principal ves el historial completo.
+- **Actualización desde el juego:** aviso de nueva versión en el menú y actualización con un clic en la versión instalada.
 
 ## Cómo jugar
 
@@ -102,10 +107,13 @@ Más detalle de la arquitectura en [`CLAUDE.md`](CLAUDE.md).
 
 ## Documentación
 
-- [`ROADMAP.md`](ROADMAP.md) — qué está hecho y qué viene.
+- [`TODO.md`](TODO.md) — lo abierto: en proceso, por hacer y pendiente de probar.
+- [`ROADMAP.md`](ROADMAP.md) — ideas a medio/largo plazo e ideas descartadas.
 - [`CHANGELOG.md`](CHANGELOG.md) — historial de versiones.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — cómo contribuir y publicar versiones.
-- [`AUDITORIA.md`](AUDITORIA.md) — auditoría de estabilidad, rendimiento, arquitectura y jugabilidad.
+- [`CLAUDE.md`](CLAUDE.md) — arquitectura y guía para sesiones de Claude Code (incluye cómo se organiza esta documentación).
+- [`docs/HISTORIAL.md`](docs/HISTORIAL.md) — archivo congelado: decisiones y lo que ya no es trabajo abierto.
+- [`docs/AUDITORIA.md`](docs/AUDITORIA.md) — auditoría de estabilidad, rendimiento, arquitectura y jugabilidad (hecha).
 
 ## Licencia
 
