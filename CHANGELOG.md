@@ -441,6 +441,14 @@ opciones. Sin cambios incompatibles.
   y adjunta `GalacticGuardian-vX.Y.Z-windows.zip`. La sección "Descargar y jugar"
   del README apunta a las Releases.
 
+### Changed
+
+- Rutas centralizadas en `src/core/paths.py`, preparadas para el empaquetado:
+  los recursos se resuelven contra la carpeta del bundle y los datos de usuario
+  (`config.ini`, puntuaciones) contra una ruta escribible. En desarrollo no
+  cambia nada salvo que las rutas pasan a ser absolutas (ya no dependen del
+  directorio desde el que se lanza el juego).
+
 ### Fixed
 
 - Menú de opciones: las flechas ◄ ► acumulaban error de coma flotante
@@ -456,14 +464,6 @@ opciones. Sin cambios incompatibles.
 - Menú de opciones: mantener pulsada una flecha ◄ ► arrancaba el desplazamiento
   rápido de `pygame_gui` y el volumen se "disparaba" antes de asentarse en el
   escalón. Ahora un clic (aunque se mantenga) hace un único paso limpio.
-
-### Changed
-
-- Rutas centralizadas en `src/core/paths.py`, preparadas para el empaquetado:
-  los recursos se resuelven contra la carpeta del bundle y los datos de usuario
-  (`config.ini`, puntuaciones) contra una ruta escribible. En desarrollo no
-  cambia nada salvo que las rutas pasan a ser absolutas (ya no dependen del
-  directorio desde el que se lanza el juego).
 
 ## [0.1.2] - 2026-09-10
 
@@ -498,6 +498,11 @@ Correcciones de bugs y pulido posteriores a la 0.1.0. Sin cambios incompatibles.
   ráfaga al reanudar, salto directo a la pelea del jefe, invulnerabilidad
   descuadrada). Se eliminan los métodos `actualizar_pausa`.
 
+### Removed
+
+- Código muerto: `hud._dibujar_atributo`, `hud._dibujar_texto`,
+  `input._manejar_clic_soltado`.
+
 ### Fixed
 
 - **Tirón de ~200-400 ms** (imagen congelada) al cambiar de música: aparición del
@@ -510,11 +515,6 @@ Correcciones de bugs y pulido posteriores a la 0.1.0. Sin cambios incompatibles.
   de prueba solo se oía la primera vez.
 - Game Over: pulsar `Esc`/`P` reanudaba la partida con los temporizadores
   descuadrados. El teclado ya no hace nada en esa pantalla.
-
-### Removed
-
-- Código muerto: `hud._dibujar_atributo`, `hud._dibujar_texto`,
-  `input._manejar_clic_soltado`.
 
 ## [0.1.0] - 2026-09-10
 
@@ -556,6 +556,13 @@ puesta a punto del repositorio (licencia, tests, integración continua, document
 - `requirements.txt` reescrito en UTF-8 (antes UTF-16, ilegible por `pip` en Linux);
   `.gitignore` con globs acotados.
 
+### Removed
+
+- Contador `enemigos_activos` (solo se decrementaba, nunca se incrementaba).
+- `Proyectil.comprobar_colision` y el grupo `juego.all_sprites` (sustituidos por
+  los grupos tipados y `groupcollide`).
+- `__init__.py` vacío en la raíz del repositorio.
+
 ### Fixed
 
 - Volver al menú principal desde la partida cerraba el proceso.
@@ -571,13 +578,6 @@ puesta a punto del repositorio (licencia, tests, integración continua, document
   enemigo, no desde el punto de disparo).
 - El fundido del destello de daño no se veía.
 - El menú de opciones no respondía (API antigua de `pygame_gui`).
-
-### Removed
-
-- Contador `enemigos_activos` (solo se decrementaba, nunca se incrementaba).
-- `Proyectil.comprobar_colision` y el grupo `juego.all_sprites` (sustituidos por
-  los grupos tipados y `groupcollide`).
-- `__init__.py` vacío en la raíz del repositorio.
 
 [Unreleased]: https://github.com/Guille87/Galactic-Guardian/compare/v0.13.0...HEAD
 [0.13.0]: https://github.com/Guille87/Galactic-Guardian/compare/v0.12.0...v0.13.0
