@@ -9,8 +9,9 @@ Gracias por tu interés. El proyecto es pequeño; estas son las convenciones.
   `pytest-cov`. No hace falta nada más.
 - Funciona en Windows, Linux y macOS (pygame es multiplataforma).
 - Los comandos del día a día están en el [README](README.md); la arquitectura, en
-  [CLAUDE.md](CLAUDE.md); la auditoría de deuda técnica, en [AUDITORIA.md](AUDITORIA.md);
-  lo que hay pendiente, en [ROADMAP.md](ROADMAP.md).
+  [CLAUDE.md](CLAUDE.md); la auditoría de deuda técnica, en [docs/AUDITORIA.md](docs/AUDITORIA.md);
+  lo que hay abierto, en [TODO.md](TODO.md); las ideas a futuro, en [ROADMAP.md](ROADMAP.md).
+  Cada tarea o idea vive en un solo documento (ver «Documentación» en [CLAUDE.md](CLAUDE.md)).
 
 ## Flujo de trabajo
 
@@ -97,7 +98,7 @@ sumarla ahí (`collect_data_files`).
 El instalador (`installer.iss`, Inno Setup 6) se genera a partir de `dist/`:
 
 ```bash
-iscc /DVersion=0.1.4 installer.iss   # -> GalacticGuardian-setup.exe
+iscc /DVersion=X.Y.Z installer.iss   # -> GalacticGuardian-setup.exe
 ```
 
 En una Release, `build.yml` compila y sube el `.zip` y el `-setup.exe`.
@@ -135,7 +136,7 @@ versión `PATCH`. Los cambios que ya están en `main` se prueban ejecutando desd
 el código, sin esperar a una release.
 
 1. Sube `version` en `pyproject.toml` **y** `__version__` en `src/core/version.py`
-   (un test comprueba que coinciden).
+   (un test comprueba que coinciden), y la «Versión actual» del [README](README.md).
 2. En [`CHANGELOG.md`](CHANGELOG.md), mueve las entradas de *Unreleased* a una
    nueva sección `## [X.Y.Z] - AAAA-MM-DD` y actualiza los enlaces de comparación
    del pie.

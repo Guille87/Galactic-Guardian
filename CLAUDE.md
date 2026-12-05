@@ -27,6 +27,22 @@ pytest tests/test_engine.py -k transicion                 # by keyword
 
 `requirements.txt` pins `pygame-ce==2.5.8` and `pygame-gui==0.6.14` (note: `pygame-ce`, not vanilla `pygame`). `requirements-dev.txt` adds `pytest` + `pytest-cov`. `pyproject.toml` holds the pytest/coverage config and `version`. CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11–3.13 and refreshes the coverage badge; `main` is branch-protected (PR + green CI required). No linter is configured. See `CONTRIBUTING.md` for the workflow and release process.
 
+## Documentation
+
+Every task or idea lives in **one** document, never repeated in two. Docs are in Spanish.
+
+| File | What goes in it |
+|---|---|
+| `README.md` | What the game is, features, install/run, stack, folder layout, links to the rest; the **current version** (bump it on every release). |
+| `CLAUDE.md` | This guide: commands, architecture, conventions, and this organization rule. |
+| `TODO.md` | **Only what is open**, Trello-style: *En proceso / siguiente*, *Por hacer* (by area, by priority) and *Pruebas* (implemented, still to be tested). One concrete `- [ ]` line per task (what, where, how to know it is done); no ticked or struck-through items. Done **and tested** → delete it from here: if it affects the player it goes to the CHANGELOG, otherwise to `docs/HISTORIAL.md`. |
+| `ROADMAP.md` | Big ideas, no dates and no promises, grouped by theme; a short summary of what exists; **Ideas descartadas** (`- **Idea** (AAAA-MM-DD) — reason`, never deleted). An idea that becomes a concrete task moves to `TODO.md`. |
+| `CHANGELOG.md` | What is done, tested and published, version by version (Keep a Changelog + SemVer); `[Unreleased]` on top. Per version, **one block per type, always in this order**: `Added` → `Changed` → `Deprecated` → `Removed` → `Fixed` → `Security` (performance goes in `Changed`; no invented types). Entries are written from the user's point of view; don't rewrite old entries, only reorder/merge them. |
+| `docs/HISTORIAL.md` | Frozen archive: decisions, audit notes and what used to be open work. It is **appended to**, never rewritten. Anything removed from another doc is moved here **verbatim**. `docs/AUDITORIA.md` (the finished audit) is indexed from it. |
+| `CONTRIBUTING.md` | Workflow (branch → local check → PR → CI → merge), conventions and the release process. |
+
+Never put secrets, tokens or keys in any document. Don't invent data: a version, date or decision that can't be checked in code or git is marked «por confirmar».
+
 ## Runtime data & config (gitignored)
 
 `.gitignore` excludes `/config.ini` and `/data/saves/`, so these files exist only locally and are recreated on demand:
@@ -135,12 +151,12 @@ Projectiles: `src/entities/base/projectile_base.py` (`Proyectil`, which mixes in
 
 ### Still open
 
-The "god object": audit item 14 is largely done — every mechanical manager (Wave, Entity, Effect, Collision) takes explicit deps and no longer reaches into `juego`; `CollisionManager` talks back through the `reglas` contract. `InputHandler` / `RenderManager` / `UIManager` still take `juego` **on purpose** (view + controller layer). What's left is optional polish, not a structural problem. Balance values in `settings.py` are first-pass and want playtesting. See `AUDITORIA.md`.
+The "god object": audit item 14 is largely done — every mechanical manager (Wave, Entity, Effect, Collision) takes explicit deps and no longer reaches into `juego`; `CollisionManager` talks back through the `reglas` contract. `InputHandler` / `RenderManager` / `UIManager` still take `juego` **on purpose** (view + controller layer). What's left is optional polish, not a structural problem. Balance values in `settings.py` are first-pass and want playtesting. See `docs/AUDITORIA.md`.
 
 ### Directory layout
 
 ```
-src/core/      engine, config, settings, niveles, escalado, sin_fin, guardado, combo, mejoras, progresion, i18n, preferencias, resources, audio, input, controles, paths, version, updates
+src/core/      engine, config, settings, niveles, escalado, sin_fin, guardado, combo, mejoras, progresion, novedades, i18n, preferencias, resources, audio, input, controles, paths, version, updates
 src/managers/  entities, collision, waves, render, effects
 src/entities/  player, enemies, bullet, bullet_enemy, base/ (projectile_base, movimiento)
 src/ui/        menu, hud, scoreboard, components/button.py
