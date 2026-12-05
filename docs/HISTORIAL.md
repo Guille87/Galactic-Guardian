@@ -19,7 +19,7 @@ documento:
 
 > Documento vivo: qué está hecho, qué se está haciendo y qué vendrá después. No es un
 > compromiso de fechas; el orden se reajusta por impacto. El detalle de cada versión
-> está en [`CHANGELOG.md`](CHANGELOG.md).
+> está en [`CHANGELOG.md`](../CHANGELOG.md).
 
 
 - **Auditoría integral** (Fases 1–4) — estabilidad, rendimiento, arquitectura y
